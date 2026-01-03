@@ -1,0 +1,99 @@
+.plans-container {
+    padding-bottom: 2rem;
+}
+
+.plan-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid transparent;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-card.active {
+    border-color: var(--color-accent);
+    background-color: #fff7ed;
+    /* Light orange tint */
+}
+
+.plan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-sm);
+}
+
+.plan-header h3 {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+}
+
+.plan-card.active h3 {
+    color: var(--color-accent);
+}
+
+.plan-description {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--space-md);
+}
+
+.plan-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-md);
+}
+
+.btn-details {
+    background: none;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+}
+
+.btn-select {
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-select.selected {
+    background-color: var(--color-success);
+    color: white;
+    pointer-events: none;
+}
+
+.btn-select.choose {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.plan-details-content {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.badge-active {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--color-accent);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}

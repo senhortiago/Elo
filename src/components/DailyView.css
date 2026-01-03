@@ -1,0 +1,112 @@
+.daily-container {
+    padding-bottom: 2rem;
+}
+
+.date-header {
+    margin-bottom: var(--space-lg);
+}
+
+.date-header h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-xs);
+}
+
+.date-header p {
+    color: var(--color-text-secondary);
+}
+
+.day-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+    background: white;
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.day-selector button {
+    background: none;
+    padding: var(--space-sm);
+    color: var(--color-primary);
+}
+
+.reading-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.reading-card h3 {
+    margin-bottom: var(--space-md);
+    font-size: 1.25rem;
+    color: var(--color-accent);
+}
+
+.leitura-type {
+    color: var(--color-accent);
+}
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    padding: var(--space-sm) 0;
+    cursor: pointer;
+}
+
+.chapter-item input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    margin-right: var(--space-md);
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+.chapter-item span {
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.chapter-item.completed span {
+    text-decoration: line-through;
+    color: var(--color-text-secondary);
+}
+
+.progress-summary {
+    background: var(--color-primary);
+    color: white;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-md);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
