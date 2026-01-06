@@ -26,7 +26,14 @@ function App() {
 
   // Calculate selectedDay based on planConfig.startDate
   const today = new Date();
-  const startDate = new Date(planConfig.startDate);
+  // Normalize stored startDate (ISO) to local midnight to avoid timezone off-by-one
+  const rawStartDate = new Date(planConfig.startDate);
+  // Use UTC getters so an ISO UTC midnight doesn't shift to the previous local day
+  const startDate = new Date(
+    rawStartDate.getUTCFullYear(),
+    rawStartDate.getUTCMonth(),
+    rawStartDate.getUTCDate()
+  );
 
   // differenceInDays returns full days elapsed. Day 1 is the startDate itself.
   const daysSinceStart = differenceInDays(today, startDate) + 1;

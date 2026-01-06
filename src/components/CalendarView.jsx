@@ -33,9 +33,16 @@ export default function CalendarView({
   const empties = Array(startDayOfWeek).fill(null);
 
   // Determine plan start and duration (safe defaults)
-  const planStart = planConfig
+  // Normalize stored startDate to local midnight to avoid timezone off-by-one
+  const rawPlanStart = planConfig
     ? new Date(planConfig.startDate)
     : new Date(new Date().getFullYear(), 0, 1);
+  // Use UTC getters so an ISO UTC midnight doesn't shift to the previous local day
+  const planStart = new Date(
+    rawPlanStart.getUTCFullYear(),
+    rawPlanStart.getUTCMonth(),
+    rawPlanStart.getUTCDate()
+  );
   const planDuration = planConfig?.durationDays || 365;
 
   const monthBooks = new Set();
