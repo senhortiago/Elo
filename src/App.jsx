@@ -1,11 +1,11 @@
-import { useState, useMemo } from 'react'
-import Layout from './components/Layout'
-import DailyView from './components/DailyView'
-import CalendarView from './components/CalendarView'
-import PlanView from './components/PlanView'
-import StatsView from './components/StatsView'
-import { useReadingProgress } from './hooks/useReadingProgress'
-import { getDayOfYear, differenceInDays } from 'date-fns'
+import { useState, useMemo } from "react";
+import Layout from "./components/Layout";
+import DailyView from "./components/DailyView";
+import CalendarView from "./components/CalendarView";
+import PlanView from "./components/PlanView";
+import StatsView from "./components/StatsView";
+import { useReadingProgress } from "./hooks/useReadingProgress";
+import { differenceInDays } from "date-fns";
 
 function App() {
   const {
@@ -19,10 +19,10 @@ function App() {
     toggleChapter,
     isChapterRead,
     clearProgress,
-    stats
-  } = useReadingProgress()
+    stats,
+  } = useReadingProgress();
 
-  const [currentView, setCurrentView] = useState('home')
+  const [currentView, setCurrentView] = useState("home");
 
   // Calculate selectedDay based on planConfig.startDate
   const today = new Date();
@@ -30,18 +30,23 @@ function App() {
 
   // differenceInDays returns full days elapsed. Day 1 is the startDate itself.
   const daysSinceStart = differenceInDays(today, startDate) + 1;
-  const currentPlanDay = daysSinceStart < 1 ? 1 : (daysSinceStart > planConfig.durationDays ? planConfig.durationDays : daysSinceStart);
+  const currentPlanDay =
+    daysSinceStart < 1
+      ? 1
+      : daysSinceStart > planConfig.durationDays
+      ? planConfig.durationDays
+      : daysSinceStart;
 
   const [selectedDay, setSelectedDay] = useState(currentPlanDay);
 
   const handleNavigate = (view) => {
-    setCurrentView(view)
-  }
+    setCurrentView(view);
+  };
 
   const handleDaySelect = (day) => {
-    setSelectedDay(day)
-    setCurrentView('home')
-  }
+    setSelectedDay(day);
+    setCurrentView("home");
+  };
 
   const handlePlanSelect = (planId, config) => {
     setPlan(planId);
@@ -50,8 +55,8 @@ function App() {
       // Reset selected day to 1 if we are changing plans/config
       setSelectedDay(1);
     }
-    setCurrentView('home');
-  }
+    setCurrentView("home");
+  };
 
   // Derived Title
   let headerTitle = "Elo";
@@ -60,8 +65,12 @@ function App() {
   }
 
   return (
-    <Layout currentView={currentView} onNavigate={handleNavigate} headerTitle={headerTitle}>
-      {currentView === 'home' && currentPlan && (
+    <Layout
+      currentView={currentView}
+      onNavigate={handleNavigate}
+      headerTitle={headerTitle}
+    >
+      {currentView === "home" && currentPlan && (
         <DailyView
           plan={currentPlan.data}
           planConfig={planConfig}
@@ -71,26 +80,26 @@ function App() {
           headerTitle={headerTitle}
         />
       )}
-      {currentView === 'calendar' && currentPlan && (
+      {currentView === "calendar" && currentPlan && (
         <CalendarView
           plan={currentPlan.data}
           progress={{ isChapterRead, toggleChapter, stats }}
           onSelectDay={handleDaySelect}
+          planConfig={planConfig}
         />
       )}
-      {currentView === 'plans' && (
+      {currentView === "plans" && (
         <PlanView
           allPlans={allPlans}
           currentPlanId={currentPlanId}
           onSelectPlan={handlePlanSelect}
         />
       )}
-      {currentView === 'stats' && (
+      {currentView === "stats" && (
         <StatsView stats={stats} onClearProgress={clearProgress} />
       )}
     </Layout>
-  )
+  );
 }
 
-
-export default App
+export default App;
